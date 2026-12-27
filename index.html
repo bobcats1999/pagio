@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagio — Book-Grade Reading Mode for iOS Safari</title>
+  <meta name="description" content="Pagio transforms noisy mobile webpages into calm, book-grade reading surfaces inside iOS Safari with paper textures and matte E-Ink comfort. 100% local, zero tracking.">
+  <style>
+    :root {
+      --bg: #F8F7F4;
+      --surface: #FFFFFF;
+      --surface-subtle: #F0EDE6;
+      --ink: #1A1918;
+      --ink-secondary: #6B6862;
+      --ink-tertiary: #969188;
+      --border: #E6E2DA;
+      --accent: #1A1918;
+      --accent-ink: #F8F7F4;
+      --pro-ink: #C2410C;
+      --pro-bg: #FFF4EE;
+      --pro-border: #F5D5C4;
+      --serif: Georgia, "Iowan Old Style", "Songti SC", "STSong", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(248, 247, 244, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px; gap: 16px;
+    }
+    .brand {
+      font-family: var(--serif); font-size: 20px; font-weight: 700;
+      letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px;
+    }
+    .brand-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--pro-ink);
+      display: inline-block;
+    }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 14px; color: var(--ink-secondary); }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); font-weight: 600; }
+    .lang-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      font-size: 12.5px; font-weight: 600; padding: 5px 12px; border-radius: 999px;
+      cursor: pointer; transition: background 0.15s;
+    }
+    .lang-btn:hover { background: var(--surface-subtle); }
+    .hero { padding: 72px 0 48px; text-align: center; }
+    .eyebrow {
+      display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+      text-transform: uppercase; color: var(--pro-ink); background: var(--pro-bg);
+      border: 1px solid var(--pro-border); padding: 4px 12px; border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-family: var(--serif); font-size: clamp(32px, 5vw, 48px); line-height: 1.18;
+      letter-spacing: -0.025em; font-weight: 700; max-width: 680px; margin: 0 auto 18px;
+    }
+    .subtitle {
+      font-size: 17px; color: var(--ink-secondary); max-width: 560px; margin: 0 auto 30px;
+    }
+    .hero-actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+    .btn-primary {
+      background: var(--accent); color: var(--accent-ink); font-size: 15px; font-weight: 600;
+      padding: 12px 24px; border-radius: 12px; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-secondary {
+      background: var(--surface); color: var(--ink); border: 1px solid var(--border);
+      font-size: 15px; font-weight: 600; padding: 12px 24px; border-radius: 12px;
+    }
+    section { padding: 40px 0; }
+    .section-title {
+      font-family: var(--serif); font-size: 24px; font-weight: 700;
+      letter-spacing: -0.02em; margin-bottom: 8px;
+    }
+    .section-desc { font-size: 15px; color: var(--ink-secondary); margin-bottom: 24px; }
+    .theme-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px;
+    }
+    .theme-card {
+      border-radius: 14px; padding: 18px 16px; border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .theme-card .aa { font-family: var(--serif); font-size: 28px; line-height: 1; font-weight: 600; }
+    .theme-card .name { font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .theme-card .tag {
+      font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 999px;
+      background: var(--pro-bg); color: var(--pro-ink); border: 1px solid var(--pro-border);
+    }
+    .theme-card .note { font-size: 12px; opacity: 0.78; line-height: 1.45; }
+    .t-minimal { background: #FAF9F6; color: #1F1E1C; }
+    .t-night { background: #161618; color: #D8D6D0; border-color: #2C2C30; }
+    .t-editorial { background: #F5F1E8; color: #221E1A; border-color: #DFD7C8; }
+    .t-tactile { background: #EFE8DA; color: #2B241B; border-color: #D9CEB8; }
+    .t-eink { background: #E3E7E0; color: #1C201C; border-color: #B3B9B0; }
+    .feature-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px;
+    }
+    .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 14px; color: var(--ink-secondary); }
+    .privacy-strip {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .privacy-strip h3 { font-family: var(--serif); font-size: 20px; margin-bottom: 4px; }
+    .privacy-strip p { font-size: 14px; color: var(--ink-secondary); max-width: 540px; }
+    footer {
+      border-top: 1px solid var(--border); margin-top: 48px; padding: 28px 0 44px;
+      font-size: 13px; color: var(--ink-tertiary);
+    }
+    .footer-inner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a:hover { color: var(--ink); }
+    @media (max-width: 600px) {
+      .nav-links { gap: 12px; font-size: 13px; }
+      .hero { padding: 48px 0 32px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Pagio</a>
+      <nav class="nav-links">
+        <a href="index.html" class="active" data-i18n="nav_home">Overview</a>
+        <a href="support.html" data-i18n="nav_support">Support</a>
+        <a href="privacy.html" data-i18n="nav_privacy">Privacy</a>
+        <button class="lang-btn" id="langToggle" type="button">中文</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="eyebrow" data-i18n="eyebrow">iOS Safari Reading Extension</span>
+      <h1 data-i18n="hero_title">Turn noisy webpages into calm, book-grade reading.</h1>
+      <p class="subtitle" data-i18n="hero_sub">Pagio strips away clutter directly inside iOS Safari and typesets articles with refined CJK &amp; Latin typography, subtle paper textures, and glare-free matte E-Ink comfort.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="support.html#setup" data-i18n="cta_setup">3-Step Safari Setup</a>
+        <a class="btn-secondary" href="privacy.html" data-i18n="cta_privacy">100% Local Privacy</a>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title" data-i18n="themes_title">Five Crafted Reading Surfaces</h2>
+      <p class="section-desc" data-i18n="themes_desc">Unlimited reading is always free with Minimal and Night. Upgrade to Pagio Pro for three signature textures and precision layout controls.</p>
+      <div class="theme-grid">
+        <div class="theme-card t-minimal">
+          <div class="aa">Aa</div>
+          <div class="name" data-i18n="t_minimal">Minimal</div>
+          <div class="note" data-i18n="t_minimal_desc">Clean warm white for effortless everyday reading.</div>
+        </div>
+        <div class="theme-card t-night">
+          <div class="aa">Aa</div>
+          <div class="name" data-i18n="t_night">Night</div>
+          <div class="note" data-i18n="t_night_desc">Low-glare charcoal surface tuned for dark rooms.</div>
+        </div>
+        <div class="theme-card t-editorial">
+          <div class="aa">Aa</div>
+          <div class="name"><span data-i18n="t_editorial">Editorial</span> <span class="tag">PRO</span></div>
+          <div class="note" data-i18n="t_editorial_desc">Literary print proportions with Newsreader &amp; Songti.</div>
+        </div>
+        <div class="theme-card t-tactile">
+          <div class="aa">Aa</div>
+          <div class="name"><span data-i18n="t_tactile">Tactile</span> <span class="tag">PRO</span></div>
+          <div class="note" data-i18n="t_tactile_desc">Warm paper grain, subtle verso show-through &amp; Fangsong.</div>
+        </div>
+        <div class="theme-card t-eink">
+          <div class="aa">Aa</div>
+          <div class="name"><span data-i18n="t_eink">E-Ink</span> <span class="tag">PRO</span></div>
+          <div class="note" data-i18n="t_eink_desc">Zero-shadow matte contrast with optional grayscale images.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="feature-grid">
+        <div class="card">
+          <h3 data-i18n="f1_title">Bilingual Typography</h3>
+          <p data-i18n="f1_desc">Automatically detects article language and pairs curated local serif and CJK fonts for balanced rhythm across English and Chinese.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="f2_title">Instant Inside Safari</h3>
+          <p data-i18n="f2_desc">Opens in a single tap from the Safari toolbar, locks underlying page scroll, and restores your exact position when you exit.</p>
+        </div>
+        <div class="card">
+          <h3 data-i18n="f3_title">Fair, Transparent Pricing</h3>
+          <p data-i18n="f3_desc">Core reading is free forever with no article limits. Pagio Pro is available as an annual plan or one-time lifetime unlock via your Apple Account.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="privacy-strip">
+        <div>
+          <h3 data-i18n="priv_title">100% Local. Zero Network Requests.</h3>
+          <p data-i18n="priv_desc">All article extraction, font rendering, and paper textures run strictly on your iPhone. Pagio never collects browsing history, analytics, or personal data.</p>
+        </div>
+        <a class="btn-secondary" href="privacy.html" data-i18n="priv_btn">Read Privacy Policy</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span data-i18n="footer_copy">© 2026 Pagio · Local-Only Safari Reading Mode</span>
+      <div class="footer-links">
+        <a href="privacy.html" data-i18n="nav_privacy">Privacy</a>
+        <a href="support.html" data-i18n="nav_support">Support</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer" data-i18n="nav_terms">Terms of Use (Apple EULA)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const DICT = {
+      en: {
+        nav_home: "Overview", nav_support: "Support", nav_privacy: "Privacy", nav_terms: "Terms of Use (Apple EULA)",
+        eyebrow: "iOS Safari Reading Extension",
+        hero_title: "Turn noisy webpages into calm, book-grade reading.",
+        hero_sub: "Pagio strips away clutter directly inside iOS Safari and typesets articles with refined CJK & Latin typography, subtle paper textures, and glare-free matte E-Ink comfort.",
+        cta_setup: "3-Step Safari Setup", cta_privacy: "100% Local Privacy",
+        themes_title: "Five Crafted Reading Surfaces",
+        themes_desc: "Unlimited reading is always free with Minimal and Night. Upgrade to Pagio Pro for three signature textures and precision layout controls.",
+        t_minimal: "Minimal", t_minimal_desc: "Clean warm white for effortless everyday reading.",
+        t_night: "Night", t_night_desc: "Low-glare charcoal surface tuned for dark rooms.",
+        t_editorial: "Editorial", t_editorial_desc: "Literary print proportions with Newsreader & Songti.",
+        t_tactile: "Tactile", t_tactile_desc: "Warm paper grain, subtle verso show-through & Fangsong.",
+        t_eink: "E-Ink", t_eink_desc: "Zero-shadow matte contrast with optional grayscale images.",
+        f1_title: "Bilingual Typography", f1_desc: "Automatically detects article language and pairs curated local serif and CJK fonts for balanced rhythm across English and Chinese.",
+        f2_title: "Instant Inside Safari", f2_desc: "Opens in a single tap from the Safari toolbar, locks underlying page scroll, and restores your exact position when you exit.",
+        f3_title: "Fair, Transparent Pricing", f3_desc: "Core reading is free forever with no article limits. Pagio Pro is available as an annual plan or one-time lifetime unlock via your Apple Account.",
+        priv_title: "100% Local. Zero Network Requests.",
+        priv_desc: "All article extraction, font rendering, and paper textures run strictly on your iPhone. Pagio never collects browsing history, analytics, or personal data.",
+        priv_btn: "Read Privacy Policy",
+        footer_copy: "© 2026 Pagio · Local-Only Safari Reading Mode"
+      },
+      zh: {
+        nav_home: "概览", nav_support: "支持与指引", nav_privacy: "隐私政策", nav_terms: "使用条款（Apple 标准 EULA）",
+        eyebrow: "iOS Safari 阅读模式扩展",
+        hero_title: "将杂乱的网页，化作纸质书般沉静的阅读体验。",
+        hero_sub: "Pagio 直接运行于 iOS Safari 内部，以考究的中英混排比例、温润纸感纹理与防眩光墨水屏质感，为你还原专注纯粹的长文阅读。",
+        cta_setup: "三步开启 Safari 扩展", cta_privacy: "100% 本地隐私保障",
+        themes_title: "五套匠心阅读质感",
+        themes_desc: "「极简」与「夜间」永久免费且不限阅读次数。升级 Pagio Pro 解锁三套高质感主题与精细排版控制。",
+        t_minimal: "极简", t_minimal_desc: "干净克制的暖白底色，适合日常高频阅读。",
+        t_night: "夜间", t_night_desc: "柔和防眩光炭黑纸面，暗光环境久读不累。",
+        t_editorial: "杂志", t_editorial_desc: "人文刊物级版心比例，搭配经典衬线与宋体。",
+        t_tactile: "轻拟物", t_tactile_desc: "温润纸张纤维、微弱纸背透字与朱雀仿宋韵味。",
+        t_eink: "墨水屏", t_eink_desc: "零阴影哑光高对比，支持图片自动灰度滤镜。",
+        f1_title: "中英混排自动适配", f1_desc: "自动识别正文语种，匹配本地内置的优质衬线与中文字体，让中英文混排疏密得当。",
+        f2_title: "Safari 内一键即开", f2_desc: "在 Safari 地址栏一键唤起，自动锁定底层网页滚动，退出时精准恢复原始阅读位置。",
+        f3_title: "透明克制的付费方式", f3_desc: "核心阅读永久免费无限次。Pagio Pro 提供年度订阅与永久买断，均通过您的 Apple 账户安全结算。",
+        priv_title: "100% 纯本地运行 · 零网络请求",
+        priv_desc: "正文提取、字体渲染与纸纹效果全部在您的 iPhone 本地完成。Pagio 不收集浏览记录、不做任何第三方追踪。",
+        priv_btn: "查看隐私政策",
+        footer_copy: "© 2026 Pagio · 纯本地 Safari 阅读模式"
+      }
+    };
+    const btn = document.getElementById("langToggle");
+    let lang = localStorage.getItem("pagio_web_lang") || ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en");
+    function applyLang(l) {
+      lang = l;
+      localStorage.setItem("pagio_web_lang", l);
+      document.documentElement.lang = l === "zh" ? "zh-Hans" : "en";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const v = DICT[l][el.dataset.i18n];
+        if (v) el.textContent = v;
+      });
+      btn.textContent = l === "zh" ? "EN" : "中文";
+    }
+    btn.addEventListener("click", () => applyLang(lang === "zh" ? "en" : "zh"));
+    applyLang(lang);
+  </script>
+</body>
+</html>

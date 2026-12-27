@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support &amp; Setup Guide — Pagio</title>
+  <meta name="description" content="How to enable Pagio in iOS Safari, frequently asked questions, contact support, and open-source acknowledgements.">
+  <style>
+    :root {
+      --bg: #F8F7F4;
+      --surface: #FFFFFF;
+      --surface-subtle: #F0EDE6;
+      --ink: #1A1918;
+      --ink-secondary: #6B6862;
+      --ink-tertiary: #969188;
+      --border: #E6E2DA;
+      --pro-ink: #C2410C;
+      --pro-bg: #FFF4EE;
+      --pro-border: #F5D5C4;
+      --serif: Georgia, "Iowan Old Style", "Songti SC", "STSong", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--ink); font-family: var(--sans);
+      line-height: 1.65; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(248, 247, 244, 0.92);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+    .brand { font-family: var(--serif); font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pro-ink); }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 14px; color: var(--ink-secondary); }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); font-weight: 600; }
+    .lang-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      font-size: 12.5px; font-weight: 600; padding: 5px 12px; border-radius: 999px; cursor: pointer;
+    }
+    .lang-btn:hover { background: var(--surface-subtle); }
+    main { padding: 48px 0 24px; }
+    h1 { font-family: var(--serif); font-size: 32px; line-height: 1.2; margin-bottom: 8px; }
+    .lead { font-size: 15.5px; color: var(--ink-secondary); margin-bottom: 36px; }
+    section { margin-bottom: 42px; }
+    h2 { font-family: var(--serif); font-size: 22px; margin-bottom: 16px; }
+    .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 14px; }
+    .step-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 20px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .step-badge {
+      width: 28px; height: 28px; border-radius: 8px; background: var(--ink); color: var(--bg);
+      font-size: 13px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+    }
+    .step-visual {
+      background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; display: flex; align-items: center; justify-content: center; min-height: 76px;
+    }
+    .step-card h3 { font-size: 15px; font-weight: 700; }
+    .step-card p { font-size: 13.5px; color: var(--ink-secondary); }
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    details {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px 18px;
+    }
+    summary {
+      font-size: 15px; font-weight: 600; cursor: pointer; list-style: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; font-size: 18px; color: var(--ink-tertiary); font-weight: 400; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 10px; font-size: 14px; color: var(--ink-secondary); }
+    .contact-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      padding: 22px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
+    }
+    .contact-card p { font-size: 14px; color: var(--ink-secondary); }
+    .mail-btn {
+      background: var(--ink); color: var(--bg); font-size: 14px; font-weight: 600;
+      padding: 10px 18px; border-radius: 10px;
+    }
+    .ack-table {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+      overflow: hidden;
+    }
+    .ack-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 13px 18px; border-bottom: 1px solid var(--border); font-size: 14px;
+    }
+    .ack-row:last-child { border-bottom: none; }
+    .ack-name { font-weight: 600; }
+    .ack-meta { font-size: 12.5px; color: var(--ink-secondary); text-align: right; }
+    footer {
+      border-top: 1px solid var(--border); margin-top: 40px; padding: 28px 0 44px;
+      font-size: 13px; color: var(--ink-tertiary);
+    }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a:hover { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Pagio</a>
+      <nav class="nav-links">
+        <a href="index.html" data-i18n="nav_home">Overview</a>
+        <a href="support.html" class="active" data-i18n="nav_support">Support</a>
+        <a href="privacy.html" data-i18n="nav_privacy">Privacy</a>
+        <button class="lang-btn" id="langToggle" type="button">中文</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 data-i18n="title">Support &amp; Setup Guide</h1>
+    <p class="lead" data-i18n="lead">Get Pagio running in iOS Safari in under 30 seconds, or browse common questions below.</p>
+
+    <section id="setup">
+      <h2 data-i18n="setup_title">Enable Pagio in 3 Steps</h2>
+      <div class="steps">
+        <div class="step-card">
+          <div class="step-badge">1</div>
+          <div class="step-visual" aria-hidden="true">
+            <svg width="160" height="44" viewBox="0 0 160 44" fill="none">
+              <rect x="2" y="4" width="156" height="36" rx="10" fill="#FFFFFF" stroke="#E6E2DA"/>
+              <circle cx="24" cy="22" r="10" fill="#007AFF" opacity="0.14"/>
+              <circle cx="24" cy="22" r="5" stroke="#007AFF" stroke-width="1.8"/>
+              <text x="42" y="26" fill="#1A1918" font-size="11.5" font-weight="600" font-family="-apple-system, sans-serif">Safari → Extensions</text>
+            </svg>
+          </div>
+          <h3 data-i18n="step1_title">Open iOS Settings</h3>
+          <p data-i18n="step1_desc">Go to Settings → Apps → Safari → Extensions on your iPhone.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-badge">2</div>
+          <div class="step-visual" aria-hidden="true">
+            <svg width="160" height="44" viewBox="0 0 160 44" fill="none">
+              <rect x="2" y="4" width="156" height="36" rx="10" fill="#FFFFFF" stroke="#E6E2DA"/>
+              <text x="16" y="26" fill="#1A1918" font-size="12" font-weight="600" font-family="-apple-system, sans-serif">Pagio</text>
+              <rect x="108" y="12" width="38" height="20" rx="10" fill="#34C759"/>
+              <circle cx="136" cy="22" r="8" fill="#FFFFFF"/>
+            </svg>
+          </div>
+          <h3 data-i18n="step2_title">Turn On Pagio</h3>
+          <p data-i18n="step2_desc">Tap Pagio, switch Allow Extension on, and grant website access (Allow or Ask).</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-badge">3</div>
+          <div class="step-visual" aria-hidden="true">
+            <svg width="160" height="44" viewBox="0 0 160 44" fill="none">
+              <rect x="2" y="6" width="156" height="32" rx="16" fill="#FFFFFF" stroke="#E6E2DA"/>
+              <rect x="12" y="13" width="22" height="18" rx="5" fill="#FFF4EE" stroke="#F5D5C4"/>
+              <text x="18" y="25" fill="#C2410C" font-size="10.5" font-weight="700" font-family="Georgia, serif">Aa</text>
+              <text x="44" y="26" fill="#6B6862" font-size="11.5" font-family="-apple-system, sans-serif">example.com/article</text>
+            </svg>
+          </div>
+          <h3 data-i18n="step3_title">Tap Pagio in Safari</h3>
+          <p data-i18n="step3_desc">Open any article in Safari, tap the page menu icon in the address bar, and choose Pagio.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-i18n="faq_title">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details open>
+          <summary data-i18n="q1">What is included in Free vs Pagio Pro?</summary>
+          <p data-i18n="a1">Unlimited reading, Minimal &amp; Night themes, and font size / line height adjustments are permanently free. Pagio Pro unlocks Editorial, Tactile, and E-Ink themes plus margin width, font style overrides, and E-Ink grayscale image filtering.</p>
+        </details>
+        <details>
+          <summary data-i18n="q2">Why did a page show "No Standard Article Detected"?</summary>
+          <p data-i18n="a2">Homepages, search results, or index feeds do not contain a single main article body. Pagio leaves the page untouched by default, and offers a "Force Convert" button if you still want to extract readable text.</p>
+        </details>
+        <details>
+          <summary data-i18n="q3">How do I restore purchases or cancel my subscription?</summary>
+          <p data-i18n="a3">Open the Pagio app → Settings → Restore Purchases. Subscriptions are billed through your Apple Account and can be managed or canceled anytime in iOS Settings → Apple Account → Subscriptions at least 24 hours before renewal.</p>
+        </details>
+        <details>
+          <summary data-i18n="q4">Does Pagio send my reading history to any server?</summary>
+          <p data-i18n="a4">No. Pagio runs 100% offline on your iPhone with zero network requests, zero analytics, and zero third-party tracking.</p>
+        </details>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-i18n="contact_title">Contact Support</h2>
+      <div class="contact-card">
+        <div>
+          <strong data-i18n="contact_sub">Need help or have feedback?</strong>
+          <p data-i18n="contact_desc">Email us with your iOS version and a brief description of the issue.</p>
+        </div>
+        <a class="mail-btn" href="mailto:wobuaiqiban@icloud.com">wobuaiqiban@icloud.com</a>
+      </div>
+    </section>
+
+    <section>
+      <h2 data-i18n="ack_title">Open-Source Acknowledgements</h2>
+      <div class="ack-table">
+        <div class="ack-row">
+          <span class="ack-name">Defuddle</span>
+          <span class="ack-meta">MIT License · Article Parser</span>
+        </div>
+        <div class="ack-row">
+          <span class="ack-name">Newsreader</span>
+          <span class="ack-meta">SIL OFL 1.1 · Editorial (EN)</span>
+        </div>
+        <div class="ack-row">
+          <span class="ack-name">Crimson Pro</span>
+          <span class="ack-meta">SIL OFL 1.1 · Tactile (EN)</span>
+        </div>
+        <div class="ack-row">
+          <span class="ack-name">Literata</span>
+          <span class="ack-meta">SIL OFL 1.1 · E-Ink (EN)</span>
+        </div>
+        <div class="ack-row">
+          <span class="ack-name">Zhuque Fangsong (朱雀仿宋)</span>
+          <span class="ack-meta">SIL OFL 1.1 · Tactile (ZH)</span>
+        </div>
+        <div class="ack-row">
+          <span class="ack-name">LXGW WenKai Lite (霞鹜文楷 Lite)</span>
+          <span class="ack-meta">SIL OFL 1.1 · E-Ink (ZH)</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span data-i18n="footer_copy">© 2026 Pagio · Local-Only Safari Reading Mode</span>
+      <div class="footer-links">
+        <a href="privacy.html" data-i18n="nav_privacy">Privacy</a>
+        <a href="support.html" data-i18n="nav_support">Support</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer" data-i18n="nav_terms">Terms of Use (Apple EULA)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const DICT = {
+      en: {
+        nav_home: "Overview", nav_support: "Support", nav_privacy: "Privacy", nav_terms: "Terms of Use (Apple EULA)",
+        title: "Support & Setup Guide",
+        lead: "Get Pagio running in iOS Safari in under 30 seconds, or browse common questions below.",
+        setup_title: "Enable Pagio in 3 Steps",
+        step1_title: "Open iOS Settings", step1_desc: "Go to Settings → Apps → Safari → Extensions on your iPhone.",
+        step2_title: "Turn On Pagio", step2_desc: "Tap Pagio, switch Allow Extension on, and grant website access (Allow or Ask).",
+        step3_title: "Tap Pagio in Safari", step3_desc: "Open any article in Safari, tap the page menu icon in the address bar, and choose Pagio.",
+        faq_title: "Frequently Asked Questions",
+        q1: "What is included in Free vs Pagio Pro?",
+        a1: "Unlimited reading, Minimal & Night themes, and font size / line height adjustments are permanently free. Pagio Pro unlocks Editorial, Tactile, and E-Ink themes plus margin width, font style overrides, and E-Ink grayscale image filtering.",
+        q2: "Why did a page show \"No Standard Article Detected\"?",
+        a2: "Homepages, search results, or index feeds do not contain a single main article body. Pagio leaves the page untouched by default, and offers a \"Force Convert\" button if you still want to extract readable text.",
+        q3: "How do I restore purchases or cancel my subscription?",
+        a3: "Open the Pagio app → Settings → Restore Purchases. Subscriptions are billed through your Apple Account and can be managed or canceled anytime in iOS Settings → Apple Account → Subscriptions at least 24 hours before renewal.",
+        q4: "Does Pagio send my reading history to any server?",
+        a4: "No. Pagio runs 100% offline on your iPhone with zero network requests, zero analytics, and zero third-party tracking.",
+        contact_title: "Contact Support", contact_sub: "Need help or have feedback?",
+        contact_desc: "Email us with your iOS version and a brief description of the issue.",
+        ack_title: "Open-Source Acknowledgements",
+        footer_copy: "© 2026 Pagio · Local-Only Safari Reading Mode"
+      },
+      zh: {
+        nav_home: "概览", nav_support: "支持与指引", nav_privacy: "隐私政策", nav_terms: "使用条款（Apple 标准 EULA）",
+        title: "支持与开启指引",
+        lead: "不到 30 秒即可在 iOS Safari 中启用 Pagio，或浏览下方常见问题。",
+        setup_title: "三步开启 Safari 扩展",
+        step1_title: "打开 iOS 系统设置", step1_desc: "在 iPhone 上前往「设置」→「App」→「Safari 浏览器」→「扩展」。",
+        step2_title: "开启 Pagio 扩展", step2_desc: "点按 Pagio，打开「允许扩展」开关，并将网站权限设为「允许」或「询问」。",
+        step3_title: "在 Safari 中一键阅读", step3_desc: "在 Safari 中打开任意长文，轻点地址栏左侧的页面菜单图标，选择 Pagio 即可开启。",
+        faq_title: "常见问题",
+        q1: "免费版与 Pagio Pro 有什么区别？",
+        a1: "无限次阅读、「极简」与「夜间」主题以及字号、行距调节均永久免费。Pagio Pro 解锁「杂志」、「轻拟物」与「墨水屏」三套质感主题，以及页边距、字体风格覆盖与墨水屏图片灰度滤镜。",
+        q2: "为什么部分页面提示「未检测到标准长文」？",
+        a2: "网站首页、信息流或搜索列表通常不包含单一正文结构。Pagio 默认保持原网页不变，同时也提供「仍强制转换」按钮供您手动提取正文。",
+        q3: "如何恢复购买或取消订阅？",
+        a3: "打开 Pagio 宿主 App → 右上角「设置」→「恢复购买」。订阅通过您的 Apple 账户扣款，可在到期前至少 24 小时前往 iOS「设置」→「Apple 账户」→「订阅」中随时管理或取消。",
+        q4: "Pagio 会上传我的浏览历史吗？",
+        a4: "绝不会。Pagio 100% 纯本地离线运行，零网络请求、零数据收集、零第三方追踪。",
+        contact_title: "联系支持", contact_sub: "遇到问题或有改进建议？",
+        contact_desc: "欢迎发邮件告诉我们您的 iOS 版本与具体情况。",
+        ack_title: "开源致谢",
+        footer_copy: "© 2026 Pagio · 纯本地 Safari 阅读模式"
+      }
+    };
+    const btn = document.getElementById("langToggle");
+    let lang = localStorage.getItem("pagio_web_lang") || ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en");
+    function applyLang(l) {
+      lang = l;
+      localStorage.setItem("pagio_web_lang", l);
+      document.documentElement.lang = l === "zh" ? "zh-Hans" : "en";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const v = DICT[l][el.dataset.i18n];
+        if (v) el.textContent = v;
+      });
+      btn.textContent = l === "zh" ? "EN" : "中文";
+    }
+    btn.addEventListener("click", () => applyLang(lang === "zh" ? "en" : "zh"));
+    applyLang(lang);
+  </script>
+</body>
+</html>

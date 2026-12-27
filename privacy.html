@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Pagio</title>
+  <meta name="description" content="Pagio Privacy Policy: 100% local offline article parsing, zero data collection, and zero third-party tracking.">
+  <style>
+    :root {
+      --bg: #F8F7F4;
+      --surface: #FFFFFF;
+      --surface-subtle: #F0EDE6;
+      --ink: #1A1918;
+      --ink-secondary: #6B6862;
+      --ink-tertiary: #969188;
+      --border: #E6E2DA;
+      --pro-ink: #C2410C;
+      --pro-bg: #FFF4EE;
+      --pro-border: #F5D5C4;
+      --serif: Georgia, "Iowan Old Style", "Songti SC", "STSong", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg); color: var(--ink); font-family: var(--sans);
+      line-height: 1.7; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 740px; margin: 0 auto; padding: 0 24px; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(248, 247, 244, 0.92);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 60px; gap: 16px; }
+    .brand { font-family: var(--serif); font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .brand-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pro-ink); }
+    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 14px; color: var(--ink-secondary); }
+    .nav-links a:hover, .nav-links a.active { color: var(--ink); font-weight: 600; }
+    .lang-btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      font-size: 12.5px; font-weight: 600; padding: 5px 12px; border-radius: 999px; cursor: pointer;
+    }
+    .lang-btn:hover { background: var(--surface-subtle); }
+    main { padding: 48px 0 32px; }
+    h1 { font-family: var(--serif); font-size: 32px; line-height: 1.2; margin-bottom: 8px; }
+    .updated { font-size: 13px; color: var(--ink-tertiary); margin-bottom: 28px; }
+    .summary-box {
+      background: var(--pro-bg); border: 1px solid var(--pro-border); border-radius: 14px;
+      padding: 20px 22px; margin-bottom: 32px;
+    }
+    .summary-box strong { color: var(--pro-ink); display: block; font-size: 15px; margin-bottom: 6px; }
+    .summary-box p { font-size: 14.5px; color: var(--ink); }
+    .policy-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 28px; display: flex; flex-direction: column; gap: 24px;
+    }
+    .policy-section h2 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .policy-section p { font-size: 14.5px; color: var(--ink-secondary); }
+    .policy-section a { color: var(--pro-ink); text-decoration: underline; text-underline-offset: 3px; }
+    footer {
+      border-top: 1px solid var(--border); margin-top: 48px; padding: 28px 0 44px;
+      font-size: 13px; color: var(--ink-tertiary);
+    }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a:hover { color: var(--ink); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html"><span class="brand-dot"></span>Pagio</a>
+      <nav class="nav-links">
+        <a href="index.html" data-i18n="nav_home">Overview</a>
+        <a href="support.html" data-i18n="nav_support">Support</a>
+        <a href="privacy.html" class="active" data-i18n="nav_privacy">Privacy</a>
+        <button class="lang-btn" id="langToggle" type="button">中文</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1 data-i18n="title">Privacy Policy</h1>
+    <p class="updated" data-i18n="updated">Effective Date: December 27, 2026</p>
+
+    <div class="summary-box">
+      <strong data-i18n="sum_title">Zero Data Collection · 100% Local Offline Processing</strong>
+      <p data-i18n="sum_desc">Pagio does not collect, store on external servers, sell, or share any of your personal information, browsing history, or article content. Everything happens strictly on your iPhone.</p>
+    </div>
+
+    <div class="policy-card">
+      <div class="policy-section">
+        <h2 data-i18n="s1_title">1. On-Device Article Parsing</h2>
+        <p data-i18n="s1_desc">When you activate Pagio in Safari, the extension extracts and formats the current webpage's text entirely inside your local browser memory using a bundled offline parser. No webpage content, URLs, or fonts are ever sent to or fetched from Pagio servers or any third-party CDN.</p>
+      </div>
+
+      <div class="policy-section">
+        <h2 data-i18n="s2_title">2. Zero Analytics &amp; Zero Third-Party Tracking</h2>
+        <p data-i18n="s2_desc">Pagio contains no advertising SDKs, no crash-reporting trackers, no behavioral analytics, and no cookies. Our App Privacy Manifest declares NSPrivacyTracking = false and zero collected data types.</p>
+      </div>
+
+      <div class="policy-section">
+        <h2 data-i18n="s3_title">3. Local Preferences Only</h2>
+        <p data-i18n="s3_desc">Your chosen reading theme, font size, line height, and Pro entitlement status are stored solely in your device's local iOS App Group storage so the Pagio app and its Safari Extension stay in sync. No plaintext browsing history or article URLs are saved.</p>
+      </div>
+
+      <div class="policy-section">
+        <h2 data-i18n="s4_title">4. In-App Purchases</h2>
+        <p data-i18n="s4_desc">Pagio Pro subscriptions and lifetime unlocks are processed directly by Apple through StoreKit and your Apple Account. Pagio never sees or stores your payment details or Apple Account credentials.</p>
+      </div>
+
+      <div class="policy-section">
+        <h2 data-i18n="s5_title">5. Terms of Use &amp; Contact</h2>
+        <p>
+          <span data-i18n="s5_prefix">Use of Pagio is governed by Apple's Standard End User License Agreement (EULA): </span>
+          <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">Apple Standard EULA</a>.
+          <span data-i18n="s5_contact"> If you have any privacy questions, please contact </span>
+          <a href="mailto:wobuaiqiban@icloud.com">wobuaiqiban@icloud.com</a>.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span data-i18n="footer_copy">© 2026 Pagio · Local-Only Safari Reading Mode</span>
+      <div class="footer-links">
+        <a href="privacy.html" data-i18n="nav_privacy">Privacy</a>
+        <a href="support.html" data-i18n="nav_support">Support</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer" data-i18n="nav_terms">Terms of Use (Apple EULA)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const DICT = {
+      en: {
+        nav_home: "Overview", nav_support: "Support", nav_privacy: "Privacy", nav_terms: "Terms of Use (Apple EULA)",
+        title: "Privacy Policy", updated: "Effective Date: December 27, 2026",
+        sum_title: "Zero Data Collection · 100% Local Offline Processing",
+        sum_desc: "Pagio does not collect, store on external servers, sell, or share any of your personal information, browsing history, or article content. Everything happens strictly on your iPhone.",
+        s1_title: "1. On-Device Article Parsing",
+        s1_desc: "When you activate Pagio in Safari, the extension extracts and formats the current webpage's text entirely inside your local browser memory using a bundled offline parser. No webpage content, URLs, or fonts are ever sent to or fetched from Pagio servers or any third-party CDN.",
+        s2_title: "2. Zero Analytics & Zero Third-Party Tracking",
+        s2_desc: "Pagio contains no advertising SDKs, no crash-reporting trackers, no behavioral analytics, and no cookies. Our App Privacy Manifest declares NSPrivacyTracking = false and zero collected data types.",
+        s3_title: "3. Local Preferences Only",
+        s3_desc: "Your chosen reading theme, font size, line height, and Pro entitlement status are stored solely in your device's local iOS App Group storage so the Pagio app and its Safari Extension stay in sync. No plaintext browsing history or article URLs are saved.",
+        s4_title: "4. In-App Purchases",
+        s4_desc: "Pagio Pro subscriptions and lifetime unlocks are processed directly by Apple through StoreKit and your Apple Account. Pagio never sees or stores your payment details or Apple Account credentials.",
+        s5_title: "5. Terms of Use & Contact",
+        s5_prefix: "Use of Pagio is governed by Apple's Standard End User License Agreement (EULA): ",
+        s5_contact: " If you have any privacy questions, please contact ",
+        footer_copy: "© 2026 Pagio · Local-Only Safari Reading Mode"
+      },
+      zh: {
+        nav_home: "概览", nav_support: "支持与指引", nav_privacy: "隐私政策", nav_terms: "使用条款（Apple 标准 EULA）",
+        title: "隐私政策", updated: "生效日期：2026 年 12 月 27 日",
+        sum_title: "零数据收集 · 100% 纯本地离线解析",
+        sum_desc: "Pagio 不收集、不上传、不出售也不共享任何个人信息、浏览历史或网页正文内容。所有处理均严格在您的 iPhone 本地完成。",
+        s1_title: "1. 纯本地离线正文解析",
+        s1_desc: "当您在 Safari 中激活 Pagio 时，扩展仅在本地浏览器内存中通过内置解析引擎提取与排版当前网页。我们没有任何云端服务器，不上传任何网页内容或链接，也不请求任何第三方字体或 CDN 资源。",
+        s2_title: "2. 零统计埋点与零第三方追踪",
+        s2_desc: "Pagio 不包含任何广告 SDK、行为统计分析工具或第三方追踪代码。应用隐私清单明确声明 NSPrivacyTracking = false，且收集的数据类型为空。",
+        s3_title: "3. 仅存储本地阅读偏好",
+        s3_desc: "您选择的主题、字号、行距及 Pro 权益状态仅保存在本机 iOS App Group 沙盒内，用于在宿主 App 与 Safari 扩展之间同步设置。应用不保存任何明文浏览历史或网页地址。",
+        s4_title: "4. 应用内购买",
+        s4_desc: "Pagio Pro 年度订阅与永久买断完全由 Apple 通过 StoreKit 及您的 Apple 账户直接处理。Pagio 无法访问也不会存储您的支付信息或 Apple 账户凭据。",
+        s5_title: "5. 使用条款与联系方式",
+        s5_prefix: "使用 Pagio 需遵守 Apple 官方标准最终用户许可协议（EULA）：",
+        s5_contact: " 如有任何隐私相关疑问，请联系：",
+        footer_copy: "© 2026 Pagio · 纯本地 Safari 阅读模式"
+      }
+    };
+    const btn = document.getElementById("langToggle");
+    let lang = localStorage.getItem("pagio_web_lang") || ((navigator.language || "").toLowerCase().startsWith("zh") ? "zh" : "en");
+    function applyLang(l) {
+      lang = l;
+      localStorage.setItem("pagio_web_lang", l);
+      document.documentElement.lang = l === "zh" ? "zh-Hans" : "en";
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const v = DICT[l][el.dataset.i18n];
+        if (v) el.textContent = v;
+      });
+      btn.textContent = l === "zh" ? "EN" : "中文";
+    }
+    btn.addEventListener("click", () => applyLang(lang === "zh" ? "en" : "zh"));
+    applyLang(lang);
+  </script>
+</body>
+</html>
